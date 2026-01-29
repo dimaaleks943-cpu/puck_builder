@@ -1,7 +1,9 @@
 import type { Config } from "@puckeditor/core";
 import { Heading } from "../components/heading";
 import { Text } from "../components/text";
-import { LayoutBlock } from "../components/layoutBlock";
+import { FlexBlock } from "../components/flexBlock";
+import { GridBlock } from "../components/gridBlock";
+import { LayoutBox } from "../components/layoutBox";
 import { Table } from "../components/table";
 import { Link } from "../components/link";
 
@@ -9,7 +11,9 @@ export const config: Config = {
   components: {
     Heading,
     Text,
-    LayoutBlock,
+    FlexBlock,
+    GridBlock,
+    LayoutBox,
     Table,
     Link,
   },
@@ -17,7 +21,7 @@ export const config: Config = {
   categories: {
     layout: {
       title: "Layout",
-      components: ["LayoutBlock"],
+      components: ["LayoutBox", "FlexBlock", "GridBlock"],
       defaultExpanded: true,
     },
     typography: {

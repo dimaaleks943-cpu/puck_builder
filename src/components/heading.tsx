@@ -106,7 +106,6 @@ export const Heading: ComponentConfig<HeadingProps> = {
     customCss: {
       type: "textarea",
       label: "Custom CSS",
-      description: "Пример: margin-bottom: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);",
     },
   },
 

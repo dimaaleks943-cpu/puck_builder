@@ -112,7 +112,6 @@ export const Text: ComponentConfig<TextProps> = {
     customCss: {
       type: "textarea",
       label: "Custom CSS",
-      description: "Пример: margin-top: 8px; opacity: 0.8;",
     },
   },
 

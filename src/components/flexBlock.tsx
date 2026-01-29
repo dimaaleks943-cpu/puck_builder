@@ -1,18 +1,13 @@
 import { ComponentConfig } from "@puckeditor/core";
 import { parseCss } from "../utils/parseCss";
 
-type LayoutMode = "block" | "flex" | "grid";
-
-type LayoutBlockProps = {
+type FlexBlockProps = {
   content: React.ComponentType<any>;
-
-  layout?: LayoutMode;
 
   padding?: number;
   margin?: number;
   gap?: number;
 
-  // Flex
   flexDirection?: "row" | "column";
   alignItems?: "flex-start" | "center" | "flex-end" | "stretch";
   justifyContent?:
@@ -22,33 +17,20 @@ type LayoutBlockProps = {
     | "space-between"
     | "space-around";
 
-  // Grid
-  columns?: number;
-  rowGap?: number;
-  columnGap?: number;
-
   backgroundColor?: string;
   borderRadius?: number;
+
+  hideBelowWidth?: "" | "600" | "800" | "1024";
 
   customCss?: string;
 };
 
-export const LayoutBlock: ComponentConfig<LayoutBlockProps> = {
-  label: "Layout block",
+export const FlexBlock: ComponentConfig<FlexBlockProps> = {
+  label: "Flex",
 
   fields: {
     content: {
       type: "slot",
-    },
-
-    layout: {
-      type: "select",
-      label: "Layout",
-      options: [
-        { label: "Block", value: "block" },
-        { label: "Flex", value: "flex" },
-        { label: "Grid", value: "grid" },
-      ],
     },
 
     padding: {
@@ -74,7 +56,7 @@ export const LayoutBlock: ComponentConfig<LayoutBlockProps> = {
 
     flexDirection: {
       type: "select",
-      label: "Flex direction",
+      label: "Direction",
       options: [
         { label: "Row", value: "row" },
         { label: "Column", value: "column" },
@@ -104,27 +86,6 @@ export const LayoutBlock: ComponentConfig<LayoutBlockProps> = {
       ],
     },
 
-    columns: {
-      type: "number",
-      label: "Grid columns",
-      min: 1,
-      max: 12,
-    },
-
-    rowGap: {
-      type: "number",
-      label: "Row gap (px)",
-      min: 0,
-      max: 64,
-    },
-
-    columnGap: {
-      type: "number",
-      label: "Column gap (px)",
-      min: 0,
-      max: 64,
-    },
-
     backgroundColor: {
       type: "text",
       label: "Background color",
@@ -137,49 +98,55 @@ export const LayoutBlock: ComponentConfig<LayoutBlockProps> = {
       max: 64,
     },
 
+    hideBelowWidth: {
+      type: "select",
+      label: "Скрыть при ширине меньше",
+      options: [
+        { label: "Не скрывать", value: "" },
+        { label: "600px", value: "600" },
+        { label: "800px", value: "800" },
+        { label: "1024px", value: "1024" },
+      ],
+    },
+
     customCss: {
       type: "textarea",
       label: "Custom CSS",
-      description: "Пример: border: 1px solid #eee;",
     },
   },
 
   defaultProps: {
-    layout: "block",
     padding: 16,
     gap: 16,
+    flexDirection: "column",
+    alignItems: "flex-start",
+    justifyContent: "flex-start",
   },
 
   render: ({
     content: Content,
-    layout = "block",
     padding,
     margin,
     gap,
     flexDirection = "column",
     alignItems = "flex-start",
     justifyContent = "flex-start",
-    columns = 3,
-    rowGap,
-    columnGap,
     backgroundColor,
     borderRadius,
+    hideBelowWidth,
     customCss,
   }) => {
-    const isFlex = layout === "flex";
-    const isGrid = layout === "grid";
+    const responsiveClass = hideBelowWidth ? `puck-hide-below-${hideBelowWidth}` : undefined;
 
     return (
       <Content
+        className={responsiveClass}
         style={{
-          display: isFlex ? "flex" : isGrid ? "grid" : "block",
-          flexDirection: isFlex ? flexDirection : undefined,
-          alignItems: isFlex ? alignItems : undefined,
-          justifyContent: isFlex ? justifyContent : undefined,
-          gap: isFlex ? gap : undefined,
-          gridTemplateColumns: isGrid ? `repeat(${columns}, minmax(0, 1fr))` : undefined,
-          rowGap: isGrid ? rowGap ?? gap : undefined,
-          columnGap: isGrid ? columnGap ?? gap : undefined,
+          display: "flex",
+          flexDirection,
+          alignItems,
+          justifyContent,
+          gap,
           padding,
           margin,
           backgroundColor,
@@ -190,4 +157,3 @@ export const LayoutBlock: ComponentConfig<LayoutBlockProps> = {
     );
   },
 };
-

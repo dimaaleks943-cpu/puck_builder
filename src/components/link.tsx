@@ -35,12 +35,10 @@ export const Link: ComponentConfig<LinkProps> = {
     pageId: {
       type: "text",
       label: "Page id",
-      description: "Например: home, about, contact",
     },
     url: {
       type: "text",
       label: "URL",
-      description: "Например: https://example.com или /some-route",
     },
     target: {
       type: "select",
@@ -83,11 +81,6 @@ export const Link: ComponentConfig<LinkProps> = {
     customCss: {
       type: "textarea",
       label: "Custom CSS",
-      description: `Примеры:
-- Подчёркивание: text-decoration: underline;
-- Отступы: padding: 8px 16px; margin: 4px;
-- Границы: border: 1px solid #3b82f6; border-radius: 4px;
-- Фон кнопки: background-color: #3b82f6; color: white;`,
     },
   },
 
