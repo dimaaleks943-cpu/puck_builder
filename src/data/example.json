@@ -1,0 +1,7 @@
+{
+  "content": [
+    { "type": "Heading", "props": { "text": "Привет из Puck!" } },
+    { "type": "Paragraph", "props": { "text": "Это пример с бэка." } }
+  ],
+  "root": { "props": {} }
+}
